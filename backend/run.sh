@@ -5,7 +5,7 @@ cd "$(dirname "$0")"
 
 if [ -f ".env" ]; then
   set -a
-  source .env
+  source <(tr -d '\r' < .env)
   set +a
 fi
 
