@@ -9,3 +9,5 @@ frontend/.next/
 frontend/.env.local
 
 melanoma_cancer_dataset/
+
+.vscode/

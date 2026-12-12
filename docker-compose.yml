@@ -1,0 +1,36 @@
+services:
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: melanoma-backend
+    ports:
+      - "8000:8000"
+    shm_size: "1gb"
+    ipc: host
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    environment:
+      - MODEL_PATH=/app/melanoma_cnn_classifier.keras
+      - CACHE_MAX_SIZE=1000
+      - CACHE_POLICY=FIFO
+      - KAX_REGISTRY_URL=http://host.docker.internal:5060/api
+      - KAX_STORAGE_URL=http://host.docker.internal:5070/api
+      - KAX_BROKER=host.docker.internal
+      - KAX_PORT=1883
+      - KAX_WORKERS=1
+      - KAX_CHUNK_SIZE=2
+    restart: unless-stopped
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+      args:
+        NEXT_PUBLIC_API_URL: http://localhost:8000
+    container_name: melanoma-frontend
+    ports:
+      - "3000:3000"
+    depends_on:
+      - backend
+    restart: unless-stopped
