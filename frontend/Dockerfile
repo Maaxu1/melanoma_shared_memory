@@ -8,7 +8,7 @@ RUN npm ci
 COPY . .
 
 # Se inyecta en tiempo de build porque el navegador hace las peticiones al backend
-ARG NEXT_PUBLIC_API_URL=http://localhost:8000
+ARG NEXT_PUBLIC_API_URL=http://localhost:8001
 ENV NEXT_PUBLIC_API_URL=$NEXT_PUBLIC_API_URL
 
 RUN npm run build

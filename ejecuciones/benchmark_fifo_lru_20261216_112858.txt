@@ -1,0 +1,28 @@
+BENCHMARK COMPARATIVO: SIN CACHÉ vs FIFO vs LRU (DISTRIBUCIÓN EXPONENCIAL)
+============================================================================
+Fecha             : 2026-12-16T11:28:58.529899
+Imágenes únicas   : 1000 (Capacidad caché: 250)
+Total consultas   : 2000 (Batch size HTTP: 50)
+Escala exponencial: 300.0 | Semilla: 42
+Modo buffer HTTP  : ram
+
+1. NIVEL LOCAL (ESTRUCTURA AISLADA EN RAM + OVERHEAD SHA-256)
+----------------------------------------------------------------------------
+Escenario              |   Hit% | Expuls. | SHA256(ms) | Lect.Hits(ms) | Escr.Miss(ms)
+----------------------------------------------------------------------------------------
+Sin Caché (Local)      |  0.00% |       0 |     0.0000 |      0.000000 |      0.000000
+Caché FIFO (Local)     | 36.00% |    1030 |    13.4960 |      0.122746 |      0.706009
+Caché LRU (Local)      | 38.20% |     986 |    13.1125 |      0.196142 |      0.534499
+
+2. NIVEL GLOBAL (SISTEMA COMPLETO EXTREMO A EXTREMO VÍA HTTP)
+----------------------------------------------------------------------------
+Escenario              |  Hits |  Miss |   Hit% | Expuls. |  Total(ms) | ItemHit(ms) | ItemMiss(ms)
+------------------------------------------------------------------------------------------------------
+Sin Caché (Global)     |     0 |  2000 |  0.00% |       0 |    7639.30 |      0.0000 |       3.6993
+Caché FIFO (Global)    |   708 |  1292 | 35.40% |    1000 |    8118.80 |      0.0004 |       6.0813
+Caché LRU (Global)     |   755 |  1245 | 37.75% |     954 |    6477.54 |      0.0009 |       5.0036
+
+3. MEJORA FRENTE A EJECUCIÓN SIN CACHÉ (NIVEL GLOBAL)
+----------------------------------------------------------------------------
+  FIFO vs Sin Caché : 0.94x más rápido (reducción del -6.28% en tiempo total)
+  LRU  vs Sin Caché : 1.18x más rápido (reducción del 15.21% en tiempo total)

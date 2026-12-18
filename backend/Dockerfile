@@ -18,6 +18,6 @@ RUN pip install --no-cache-dir --upgrade pip && \
 COPY main.py cache_manager.py kax_manager.py ./
 COPY melanoma_cnn_classifier.keras ./
 
-EXPOSE 8000
+EXPOSE 8001
 
-CMD ["uvicorn", "main:app", "--host", "0.0.0.0", "--port", "8000"]
+CMD ["uvicorn", "main:app", "--host", "0.0.0.0", "--port", "8001"]

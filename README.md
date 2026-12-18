@@ -92,7 +92,7 @@ El proyecto integra jerarquía de memoria, memoria compartida, *buffering* produ
 
    La configuración en `docker-compose.yml` habilita `ipc: host` y `shm_size: "1gb"` para compartir el espacio `/dev/shm` con los servicios de Kax en el anfitrión.
    - **Frontend:** `http://localhost:3000`
-   - **Backend API / Swagger:** `http://localhost:8000/docs`
+   - **Backend API / Swagger:** `http://localhost:8001/docs`
 
 3. **Detener los contenedores:**
 
@@ -144,7 +144,7 @@ En otra terminal:
 ```bash
 cd frontend
 npm install
-echo "NEXT_PUBLIC_API_URL=http://localhost:8000" > .env.local
+echo "NEXT_PUBLIC_API_URL=http://localhost:8001" > .env.local
 npm run dev
 ```
 
@@ -209,7 +209,7 @@ python benchmark_cache.py \
   --seed 42 \
   --batch-size 50 \
   --buffer-mode ram \
-  --api-url http://localhost:8000 \
+  --api-url http://localhost:8001 \
   --output-dir ../ejecuciones/prueba_individual
 ```
 

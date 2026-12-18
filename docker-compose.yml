@@ -5,7 +5,7 @@ services:
       dockerfile: Dockerfile
     container_name: melanoma-backend
     ports:
-      - "8000:8000"
+      - "8001:8001"
     shm_size: "1gb"
     ipc: host
     extra_hosts:
@@ -27,7 +27,7 @@ services:
       context: ./frontend
       dockerfile: Dockerfile
       args:
-        NEXT_PUBLIC_API_URL: http://localhost:8000
+        NEXT_PUBLIC_API_URL: http://localhost:8001
     container_name: melanoma-frontend
     ports:
       - "3000:3000"

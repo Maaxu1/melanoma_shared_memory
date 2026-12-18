@@ -1,0 +1,4 @@
+escenario,use_json_store,total_consultas,ram_hits,ram_hit_pct,json_hits,json_hit_pct,chord_misses,chord_node_hits,chord_avg_hops,chord_download_ms,cnn_infer_ms,tiempo_total_ms,lote_media_ms,lote_desv_ms,lote_mediana_ms
+Sin-Cache-RAM,True,2000,0,0.0,1298,64.9,702,1,0.975,14892.32,4892.34,22478.75,561.68,342.87,423.67
+RAM-FIFO,True,2000,751,37.55,547,27.35,702,684,0.0,19733.54,4834.12,27348.15,683.41,362.38,600.58
+RAM-LRU,True,2000,800,40.0,498,24.9,702,684,0.0,17048.86,4733.3,24591.86,614.53,398.8,462.95

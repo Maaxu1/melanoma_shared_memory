@@ -410,7 +410,7 @@ def main() -> None:
     parser.add_argument("--seed", type=int, default=42)
     parser.add_argument("--batch-size", type=int, default=50)
     parser.add_argument("--buffer-mode", choices=["ram", "disk"], default="ram")
-    parser.add_argument("--api-url", type=str, default="http://localhost:8000")
+    parser.add_argument("--api-url", type=str, default="http://localhost:8001")
     parser.add_argument("--output-dir", type=Path, default=Path("../ejecuciones"))
     args = parser.parse_args()
 
